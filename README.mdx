@@ -1,0 +1,209 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="PaperFl - Fluent-style UI library for Roblox" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/YOUR_USERNAME/PaperFl/stargazers"><img src="https://img.shields.io/github/stars/YOUR_USERNAME/PaperFl?style=for-the-badge&logo=github&color=63a2ff&labelColor=101014" alt="Stars" /></a>
+  <a href="https://github.com/YOUR_USERNAME/PaperFl/network/members"><img src="https://img.shields.io/github/forks/YOUR_USERNAME/PaperFl?style=for-the-badge&logo=github&color=63a2ff&labelColor=101014" alt="Forks" /></a>
+  <a href="https://github.com/YOUR_USERNAME/PaperFl/releases"><img src="https://img.shields.io/github/v/tag/YOUR_USERNAME/PaperFl?style=for-the-badge&label=version&color=4f7dff&labelColor=101014" alt="Version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/YOUR_USERNAME/PaperFl?style=for-the-badge&color=8cc0ff&labelColor=101014" alt="License" /></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Luau-Roblox-00A2FF?style=for-the-badge&logo=roblox&logoColor=white&labelColor=101014" alt="Luau" />
+  <img src="https://img.shields.io/badge/UI-Fluent--style-63a2ff?style=for-the-badge&labelColor=101014" alt="Fluent-style" />
+  <img src="https://img.shields.io/badge/themes-7-4ade80?style=for-the-badge&labelColor=101014" alt="7 themes" />
+  <a href="https://github.com/YOUR_USERNAME/PaperFl/commits/main"><img src="https://img.shields.io/github/last-commit/YOUR_USERNAME/PaperFl?style=for-the-badge&color=fbbf24&labelColor=101014" alt="Last commit" /></a>
+  <a href="https://github.com/YOUR_USERNAME/PaperFl/issues"><img src="https://img.shields.io/github/issues/YOUR_USERNAME/PaperFl?style=for-the-badge&color=f87171&labelColor=101014" alt="Issues" /></a>
+</p>
+
+<p align="center">
+  <a href="#-how-it-works"><b>How it works</b></a> &nbsp;|&nbsp;
+  <a href="#-how-to-execute"><b>Execute</b></a> &nbsp;|&nbsp;
+  <a href="#-quick-start"><b>Quick start</b></a> &nbsp;|&nbsp;
+  <a href="#-api-reference"><b>API</b></a> &nbsp;|&nbsp;
+  <a href="#-troubleshooting"><b>Troubleshooting</b></a>
+</p>
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## About
+
+**PaperFl** is a single-file UI library for Roblox written in Luau. It gives you a modern, dark, Fluent-style window with
+tabs, toggles, sliders, dropdowns, keybinds, inputs, buttons with a loading spinner and notifications.
+Every control takes a plain Lua function as its callback, and the whole thing loads with one `loadstring`.
+
+<div align="center">
+  <img src="assets/logo.svg" alt="PaperFl logo" width="120" />
+</div>
+
+## Features
+
+| | |
+|---|---|
+| **Tabs and sections** | Organise controls into categories with animated page switches |
+| **Toggles and sliders** | Callbacks fire with the new value, sliders support rounding and suffixes |
+| **Dropdowns** | Single or multi select, and the list can be refreshed at runtime |
+| **Keybinds** | Toggle, Hold or Press modes, rebindable in the UI |
+| **Buttons with loading state** | A spinner shows while your callback yields, double clicks are blocked |
+| **Notifications** | Info, Success, Warning and Error with a progress bar |
+| **7 themes + custom** | Dark, Light, Midnight, Rose, Emerald, Amber, Mono, switched live |
+| **Configs** | Save, load and delete named configs when the executor has file functions |
+| **Responsive** | Draggable, minimizable, and the sidebar collapses on small screens |
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## 🧠 How it works
+
+<p align="center">
+  <img src="assets/how-it-works.svg" alt="Load, create a window, add tabs, add elements, callbacks fire" width="100%" />
+</p>
+
+1. **Load** - `loadstring(game:HttpGet(url))()` downloads `PaperFl.lua` and returns the library table.
+2. **Window** - `PaperFl:CreateWindow(...)` builds the GUI in a hidden container (`gethui`, falling back to `CoreGui`, then `PlayerGui`).
+3. **Tabs** - `Win:AddTab(...)` adds a sidebar category and a scrolling page for it.
+4. **Elements** - `Tab:AddToggle`, `AddSlider`, `AddDropdown`, `AddKeybind`, `AddInput` and `AddButton` create controls and register each one in `PaperFl.Options` under the id you give it.
+5. **Callbacks** - when the user interacts, your function runs in its own thread, so an error in one callback never breaks the UI.
+
+> [!NOTE]
+> Every theme color is bound to the interface, so `PaperFl:SetTheme("Rose")` recolors the whole window with a fade, no rebuild needed.
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## ▶ How to execute
+
+<p align="center">
+  <img src="assets/execute.svg" alt="Animated terminal showing the loadstring being executed" width="100%" />
+</p>
+
+1. Open Roblox and join any game.
+2. Open your executor and paste the script below.
+3. Press **Execute**.
+4. Use **Right Ctrl** to minimize or restore the window. On mobile, tap the round **P** button.
+
+```lua
+local PaperFl = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USERNAME/PaperFl/main/PaperFl.lua"))()
+```
+
+Pin a release so later updates can never break your script:
+
+```lua
+local PaperFl = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USERNAME/PaperFl/v1.0.0/PaperFl.lua"))()
+```
+
+> [!TIP]
+> Executing the script again is safe. The previous instance is destroyed before a new one is created.
+
+## ⚡ Quick start
+
+```lua
+local PaperFl = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USERNAME/PaperFl/main/PaperFl.lua"))()
+
+local Win = PaperFl:CreateWindow({
+    Title = "My Hub",
+    SubTitle = "v1",
+    Theme = "Midnight",
+    MinimizeKey = Enum.KeyCode.RightControl,
+})
+
+local Main = Win:AddTab({ Title = "Main", Icon = "M" })
+
+Main:AddToggle("Feature", {
+    Title = "Feature",
+    Default = false,
+    Callback = function(on) print("Feature:", on) end,
+})
+
+Main:AddSlider("Speed", { Title = "Speed", Min = 0, Max = 100, Default = 25, Suffix = " %", Callback = print })
+Main:AddDropdown("Mode", { Title = "Mode", Values = { "Easy", "Hard" }, Default = "Easy", Callback = print })
+Main:AddKeybind("Key", { Title = "Toggle key", Default = "G", Mode = "Toggle", Callback = function(state) print(state) end })
+
+Main:AddButton({ Title = "Slow task", Callback = function()
+    task.wait(2) -- spinner shows while this yields
+    PaperFl:Notify({ Title = "Done", Type = "Success" })
+end })
+
+Win:BuildSettings(Win:AddTab({ Title = "Settings", Icon = "S" })) -- theme picker, minimize key, configs
+```
+
+Read or change any value from anywhere:
+
+```lua
+print(PaperFl.Options.Feature.Value)
+PaperFl.Options.Feature:SetValue(true)
+PaperFl.Options.Speed:OnChanged(function(v) print("speed is now", v) end)
+```
+
+See [`examples/Example.lua`](examples/Example.lua) for every element.
+
+<img src="assets/divider.svg" alt="" width="100%" />
+
+## 📚 API reference
+
+<details>
+<summary><b>Window, tabs and layout</b></summary>
+
+| Call | Notes |
+|---|---|
+| `PaperFl:CreateWindow(cfg)` | `cfg` keys: `Title`, `SubTitle`, `Theme`, `Size`, `MinimizeKey`. `Size` is a `Vector2` or `UDim2` offset |
+| `Win:AddTab(cfg)` | `cfg` keys: `Title`, `Icon` (short text shown when the sidebar is compact) |
+| `Win:SelectTab(tab)` | Pass a tab or its index |
+| `Win:BuildSettings(tab)` | Adds theme picker, minimize keybind and config manager |
+| `Tab:AddSection(title)` | Accent colored header |
+| `Tab:AddParagraph(cfg)` | Keys `Title`, `Content`. Returns an object with `:SetTitle()` and `:SetDesc()` |
+
+</details>
+
+<details>
+<summary><b>Controls</b></summary>
+
+| Call | Callback receives |
+|---|---|
+| `Tab:AddToggle(id, cfg)` | `boolean` |
+| `Tab:AddSlider(id, cfg)` | `number`. Keys: `Min`, `Max`, `Default`, `Rounding`, `Suffix` |
+| `Tab:AddDropdown(id, cfg)` | `string`, or a table of selected names when `Multi = true`. Use `:SetValues(list)` to refresh |
+| `Tab:AddKeybind(id, cfg)` | `Callback(state)` on press. `ChangedCallback(key)` when rebound. Modes: `Toggle`, `Hold`, `Press`. Right-click the key box to cycle the mode |
+| `Tab:AddInput(id, cfg)` | `string`, or `number` with `Numeric = true`. Fires on focus lost, or on every change with `Live = true` |
+| `Tab:AddButton(cfg)` | Runs `Callback`, with a spinner and lock while it yields |
+
+Every option object has `.Value`, `:SetValue(v, silent)` and `:OnChanged(fn)`. Keybinds also have `:GetState()` and `:OnState(fn)`.
+
+</details>
+
+<details>
+<summary><b>Themes, notifications and configs</b></summary>
+
+| Call | Notes |
+|---|---|
+| `PaperFl:SetTheme(name)` | Dark, Light, Midnight, Rose, Emerald, Amber, Mono |
+| `PaperFl:AddTheme(name, colors)` | Missing colors fall back to Dark. Keys: Background, Surface, Element, Hover, Accent, Text, SubText, Stroke, Success, Warning, Error |
+| `PaperFl:Notify(cfg)` | Keys: `Title`, `Content`, `Duration`, `Type` (Info, Success, Warning or Error) |
+| `PaperFl:SaveConfig(name)` / `:LoadConfig(name)` / `:DeleteConfig(name)` / `:ListConfigs()` | Needs executor file functions |
+| `PaperFl:SetFolder(name)` | Config folder name |
+| `PaperFl:SetIgnoreIndexes(ids)` | Option ids to skip when saving and loading |
+| `PaperFl:Destroy()` | Disconnects everything and removes every GUI |
+
+</details>
+
+## 🛠 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Nothing appears | Check the executor console for errors. Confirm the raw URL opens in a browser |
+| `HttpGet` fails | Your executor may block HTTP requests, or the username in the URL is wrong |
+| Configs do not save | The executor has no `writefile` or `readfile`. Everything else still works |
+| Window is off screen | Press Right Ctrl, or re-execute the script to reset it |
+| Keybind does nothing | Click the key box and press a new key. Esc clears the binding |
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
+
+> [!IMPORTANT]
+> Only run scripts where you are permitted to. Roblox's Terms of Use apply to third-party scripts.
+
+<p align="center">
+  <img src="assets/divider.svg" alt="" width="60%" />
+  <br />
+  <sub>Made with Luau</sub>
+</p>
