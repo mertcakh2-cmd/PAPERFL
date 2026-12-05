@@ -2,6 +2,179 @@
   <img src="assets/banner.png" alt="PaperFl - Fluent-style UI library for Roblox" width="40% " />
 </p>
 
+<div className="beta-container">
+  <div className="beta-glow"></div>
+
+  <div className="beta-badge">
+    <span className="beta-dot"></span>
+    BETA
+  </div>
+
+  <h1 className="beta-title">
+    BETA <span>—</span> PROGRESS
+  </h1>
+
+  <p className="beta-subtitle">
+    Something great is being built.
+  </p>
+
+  <div className="beta-line">
+    <div className="beta-line-progress"></div>
+  </div>
+
+  <span className="beta-status">
+    ✦ DEVELOPMENT IN PROGRESS
+  </span>
+</div>
+
+<style>
+.beta-container {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 24px;
+  margin: 24px 0;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #170b2e,
+    #260b50,
+    #10091f
+  );
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.beta-glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: #9333ea;
+  filter: blur(100px);
+  opacity: 0.35;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: glow 4s ease-in-out infinite alternate;
+}
+
+.beta-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  border-radius: 30px;
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  color: #d8b4fe;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.beta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 12px #a855f7;
+  animation: pulse 1.5s infinite;
+}
+
+.beta-title {
+  position: relative;
+  margin: 24px 0 10px;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: white;
+  animation: fadeUp 1s ease both;
+}
+
+.beta-title span {
+  color: #a855f7;
+}
+
+.beta-subtitle {
+  position: relative;
+  color: #b9a5d0;
+  font-size: 14px;
+  animation: fadeUp 1.2s ease both;
+}
+
+.beta-line {
+  position: relative;
+  width: 65%;
+  height: 3px;
+  margin: 30px auto 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.beta-line-progress {
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #e879f9,
+    #a855f7
+  );
+  box-shadow: 0 0 15px #a855f7;
+  animation: loading 2.5s ease-in-out infinite alternate;
+}
+
+.beta-status {
+  position: relative;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c084fc;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes glow {
+  from { opacity: 0.2; }
+  to { opacity: 0.5; }
+}
+
+@keyframes loading {
+  from { width: 15%; }
+  to { width: 85%; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beta-container *,
+  .beta-container *::before {
+    animation: none !important;
+  }
+}
+</style>
+
 <p align="center">
   <a href="https://github.com/YOUR_USERNAME/PaperFl/stargazers"><img src="https://img.shields.io/github/stars/mertcakh2-cmd/PAPERFL?style=for-the-badge&logo=github&color=63a2ff&labelColor=101014" alt="Stars" /></a>
   <a href="https://github.com/YOUR_USERNAME/PaperFl/network/members"><img src="https://img.shields.io/github/forks/mertcakh2-cmd/PAPERFl?style=for-the-badge&logo=github&color=63a2ff&labelColor=101014" alt="Forks" /></a>
